@@ -13,7 +13,8 @@
 import json
 from pathlib import Path
 
-TODO_FILE = Path(__file__).with_name("todos.json")
+# todos.json은 app.py와 같은 폴더에 둔다.
+TODO_FILE = Path(__file__).resolve().parent.parent / "todos.json"
 
 
 def load_todos():

@@ -27,27 +27,26 @@ python cli.py
 python -m unittest -v
 ```
 
-## 파일 구조
+## 파일 구조 (MVC)
 
-| 파일 | 하는 일 |
-|---|---|
-| `app.py` | 사이트 서버. 요청을 받아 아래 기능 함수들을 연결 |
-| `cli.py` | 콘솔 메뉴. 사이트와 같은 기능 함수와 같은 파일을 씀 |
-| `storage.py` | `todos.json`에 저장하고 불러오기, 할 일 형태 설명 |
-| `todo_utils.py` | 기능들이 함께 쓰는 검사(제목·마감일)와 번호로 찾기, `TodoError` |
-| `add.py` | 추가: `add_todo(todos, title, description, deadline)` → 만든 할 일 |
-| `read.py` | 조회: `find_todos(todos, keyword, status)` → 할 일 목록 |
-| `update.py` | 변경: `update_todo(todos, todo_id, ...)` → 수정한 할 일 / 없으면 `None` |
-| `delete.py` | 삭제: `delete_todo(todos, todo_id)` → 지운 할 일 / 없으면 `None` |
-| `static/` | 화면 (HTML, CSS, JS) |
-| `tests/` | 기능 함수와 사이트 API 테스트 |
+| 역할 | 파일 | 하는 일 |
+|---|---|---|
+| Model (데이터) | `models/add.py` | 추가: `add_todo(todos, title, description, deadline)` → 만든 할 일 |
+| | `models/read.py` | 조회: `find_todos(todos, keyword, status)` → 할 일 목록 |
+| | `models/update.py` | 변경: `update_todo(todos, todo_id, ...)` → 수정한 할 일 / 없으면 `None` |
+| | `models/delete.py` | 삭제: `delete_todo(todos, todo_id)` → 지운 할 일 / 없으면 `None` |
+| | `models/todo_utils.py` | 기능들이 함께 쓰는 검사(제목·마감일)와 번호로 찾기, `TodoError` |
+| | `models/storage.py` | `todos.json`에 저장하고 불러오기, 할 일 형태 설명 |
+| View (화면) | `templates/index.html` | 화면의 뼈대 |
+| | `static/` | 디자인(CSS)과 동작(JS) |
+| Controller (연결) | `app.py` | 사이트 서버. 요청을 받아 Model에 맡기고 결과를 돌려주기 |
+
+`cli.py`는 사이트 대신 콘솔에서 쓰는 메뉴로, 같은 Model과 같은 파일을 쓴다. `tests/`에는 기능 함수와 사이트 API 테스트가 있다.
 
 ```
-static(화면) ─┐
-              ├─> add / read / update / delete ─> todo_utils
-cli.py ───────┤                  │
-app.py ───────┘                  └─ (todos 목록만 다룸)
-       └─ storage.py (todos.json 읽기·쓰기)
+templates, static (View) ──> app.py (Controller) ─┐
+                                                  ├─> models (Model) ──> todos.json
+                             cli.py (콘솔 메뉴) ──┘
 ```
 
 ### 기능 함수 약속

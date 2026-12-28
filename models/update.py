@@ -1,4 +1,4 @@
-from todo_utils import check_deadline, check_description, check_title, find_todo
+from models.todo_utils import check_deadline, check_description, check_title, find_todo
 
 
 def update_todo(todos, todo_id, title=None, description=None, deadline=None, completed=None):

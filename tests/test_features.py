@@ -2,11 +2,11 @@
 
 import unittest
 
-from add import add_todo
-from delete import delete_todo
-from read import find_todos
-from todo_utils import TodoError, check_deadline, find_todo
-from update import update_todo
+from models.add import add_todo
+from models.delete import delete_todo
+from models.read import find_todos
+from models.todo_utils import TodoError, check_deadline, find_todo
+from models.update import update_todo
 
 
 def sample():

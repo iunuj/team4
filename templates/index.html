@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>투두리스트</title>
-  <link rel="stylesheet" href="/static/style.css" />
-  <link rel="stylesheet" href="/static/calendar.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='calendar.css') }}" />
 </head>
 <body>
   <main class="container">
@@ -59,7 +59,7 @@
     <p id="empty" class="empty" hidden>할 일이 없습니다.</p>
   </main>
 
-  <script src="/static/calendar.js"></script>
-  <script src="/static/app.js"></script>
+  <script src="{{ url_for('static', filename='calendar.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>

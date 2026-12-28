@@ -1,15 +1,17 @@
+"""Controller: 화면의 요청을 받아 models의 함수에 맡기고, 결과를 돌려준다."""
+
 from threading import Lock
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, render_template, request
 
-from add import add_todo
-from delete import delete_todo
-from read import find_todos
-from storage import load_todos, save_todos
-from todo_utils import TodoError
-from update import update_todo
+from models.add import add_todo
+from models.delete import delete_todo
+from models.read import find_todos
+from models.storage import load_todos, save_todos
+from models.todo_utils import TodoError
+from models.update import update_todo
 
-app = Flask(__name__, static_folder="static")
+app = Flask(__name__)
 lock = Lock()  # 여러 요청이 동시에 파일을 고치지 못하게 한다.
 
 TEXT_FIELDS = {"title": "제목은", "description": "내용은", "deadline": "마감일자는"}
@@ -29,12 +31,12 @@ def check_types(data):
 
 @app.get("/")
 def index():
-    return send_from_directory(app.static_folder, "index.html")
+    return render_template("index.html")
 
 
 NOT_FOUND = "할 일을 찾을 수 없습니다."
 
-# 기능 함수 약속(todo_utils.py 참고): 입력이 잘못되면 TodoError, 대상이 없으면 None.
+# 기능 함수 약속(models/todo_utils.py 참고): 입력이 잘못되면 TodoError, 대상이 없으면 None.
 
 
 @app.errorhandler(TodoError)

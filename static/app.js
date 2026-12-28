@@ -36,7 +36,7 @@ function isOverdue(todo) {
   return todo.deadline < toDateText(new Date());
 }
 
-// 검색과 필터는 서버의 read.py(find_todos)가 처리하고, 여기서는 결과만 그린다.
+// 검색과 필터는 서버의 models/read.py(find_todos)가 처리하고, 여기서는 결과만 그린다.
 async function render() {
   const current = ++renderCount;
   const params = new URLSearchParams({ q: searchInput.value, status: filter });
@@ -175,7 +175,7 @@ function buildEditForm(todo) {
   return editForm;
 }
 
-// 수정은 서버의 update.py(update_todo)가 처리한다.
+// 수정은 서버의 models/update.py(update_todo)가 처리한다.
 async function saveTodo(id, changes) {
   const updated = await api(`/api/todos/${id}`, {
     method: "PATCH",

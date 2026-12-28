@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 import app
-import storage
+from models import storage
 
 
 class AppTest(unittest.TestCase):

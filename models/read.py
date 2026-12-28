@@ -1,4 +1,4 @@
-from todo_utils import TodoError
+from models.todo_utils import TodoError
 
 STATUSES = ("all", "active", "done")
 

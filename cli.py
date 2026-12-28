@@ -4,12 +4,12 @@
 여기서 바꾼 내용이 사이트에도 그대로 보인다.
 """
 
-from add import add_todo
-from delete import delete_todo
-from read import find_todos
-from storage import load_todos, save_todos
-from todo_utils import TodoError, find_todo
-from update import update_todo
+from models.add import add_todo
+from models.delete import delete_todo
+from models.read import find_todos
+from models.storage import load_todos, save_todos
+from models.todo_utils import TodoError, find_todo
+from models.update import update_todo
 
 
 def show_todos(todos):
